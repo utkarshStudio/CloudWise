@@ -159,49 +159,87 @@ Screenshots will be added here to demonstrate the actual deployed application.
 | Version Control | Git & GitHub | Source code management |
 
 ---
-
 ## 6. System Architecture
 
-CloudWise follows a modern full-stack, serverless architecture.
+CloudWise uses a modern serverless architecture connecting the frontend, cloud intelligence engine, API layer, and managed PostgreSQL database.
 
-```text
-                 ┌──────────────────────────┐
-                 │       USER / BROWSER     │
-                 └────────────┬─────────────┘
-                              │
-                              ▼
-                 ┌──────────────────────────┐
-                 │       VERCEL             │
-                 │                          │
-                 │   Next.js 16 Frontend    │
-                 │   React + TypeScript     │
-                 │   Tailwind CSS           │
-                 │   Recharts               │
-                 └────────────┬─────────────┘
-                              │
-                              ▼
-                 ┌──────────────────────────┐
-                 │     SERVERLESS APIs      │
-                 │                          │
-                 │   /api/estimate          │
-                 │   /api/scenarios         │
-                 │   /health                │
-                 │                          │
-                 │   Zod Validation         │
-                 │   Cost Calculation       │
-                 │   Recommendation Engine  │
-                 │   Auto-Scaling Engine    │
-                 └────────────┬─────────────┘
-                              │
-                              ▼
-                 ┌──────────────────────────┐
-                 │   NEON POSTGRESQL        │
-                 │                          │
-                 │   Scenario Storage       │
-                 │   Persistent Records     │
-                 └──────────────────────────┘
+### Architecture Diagram
+
+```mermaid
+flowchart TB
+    USER(["👤 User / Browser"])
+
+    subgraph VERCEL["☁️ Vercel — CloudWise Application"]
+        direction TB
+
+        subgraph FRONTEND["Frontend Layer"]
+            UI["Next.js 16 · React 19"]
+            STYLE["Tailwind CSS · Recharts"]
+            DASH["Interactive Dashboard"]
+        end
+
+        subgraph BACKEND["Backend Layer — Serverless APIs"]
+            API["Next.js Route Handlers"]
+            VALID["Zod Input Validation"]
+            EST["Cost Estimation Engine"]
+            REC["Recommendation Engine"]
+            SCALE["24-Hour Auto-Scaling Engine"]
+            SCEN["Scenario Management API"]
+            HEALTH["Health Check API"]
+        end
+
+        UI --> DASH
+        STYLE --> DASH
+        DASH --> API
+        API --> VALID
+        VALID --> EST
+        VALID --> REC
+        VALID --> SCALE
+        VALID --> SCEN
+        HEALTH --> DB
+    end
+
+    subgraph DATABASE["🗄️ Neon — Managed PostgreSQL"]
+        DB[("Neon Serverless PostgreSQL")]
+        TABLE["Scenarios Table"]
+        DB --- TABLE
+    end
+
+    USER --> UI
+    SCEN <--> DB
+
+    classDef frontend fill:#172554,stroke:#3B82F6,color:#FFFFFF
+    classDef backend fill:#312E81,stroke:#8B5CF6,color:#FFFFFF
+    classDef database fill:#064E3B,stroke:#10B981,color:#FFFFFF
+    classDef user fill:#18181B,stroke:#A1A1AA,color:#FFFFFF
+
+    class UI,STYLE,DASH frontend
+    class API,VALID,EST,REC,SCALE,SCEN,HEALTH backend
+    class DB,TABLE database
+    class USER user
 ```
 
+### Architecture by Layer
+
+| Layer | Technology | Responsibility |
+|---|---|---|
+| Frontend | Next.js 16, React 19, Tailwind CSS, Recharts | User interface and interactive visualisations |
+| Backend | Next.js Serverless Route Handlers | API processing and business logic |
+| Validation | Zod | Request validation and data integrity |
+| Intelligence Engine | TypeScript | Cost estimation, recommendations and auto-scaling |
+| Database | Neon Serverless PostgreSQL | Persistent scenario storage |
+| Deployment | Vercel Hobby | Frontend and serverless API hosting |
+
+### Data Flow
+
+1. **User Input:** Users submit workload requirements through the CloudWise dashboard.
+2. **API Processing:** Serverless endpoints receive and validate requests using Zod.
+3. **Cloud Intelligence:** The calculation engine evaluates costs, service models, deployment options and scaling requirements.
+4. **Database Operations:** User-created scenarios are stored and retrieved from Neon PostgreSQL.
+5. **Results:** Recommendations, cost comparisons and simulation results are displayed through interactive dashboard components.
+
+
+**Note:** GitHub supports Mermaid natively, so the diagram will render visually instead of appearing as code.
 ### Architecture by Layer
 
 | Layer | Implementation | Cloud Model |
