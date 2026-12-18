@@ -1,112 +1,438 @@
-# CloudWise — Intelligent Cloud Cost & Architecture Advisor
+# ☁️ CloudWise
+### Intelligent Cloud Cost & Architecture Advisor
 
-## 1. Project overview
-- **Project Name:** CloudWise — Intelligent Cloud Cost & Architecture Advisor
-- **Name & Roll Number:** [Your Name] ([University Roll Number])
-- **Problem Chosen:** Problem 2 — CloudWise (Fundamental Cloud Computing 25VA302, Cloud Hackathon 2026)
-- **Summary (15 words):** Advises cloud service/deployment models, compares ABES costs, simulates auto-scaling, and saves scenarios.
+<p align="center">
+  <b>Making smarter cloud decisions through cost intelligence, architecture recommendations, and auto-scaling simulation.</b>
+</p>
+
+<p align="center">
+  <a href="https://cloudwise-wheat.vercel.app/">🌐 Live Demo</a> •
+  <a href="https://github.com/utkarshStudio/CloudWise">💻 GitHub Repository</a> •
+  <a href="https://cloudwise-wheat.vercel.app/health">💚 API Health</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-16-black?logo=next.js" />
+  <img src="https://img.shields.io/badge/TypeScript-Ready-blue?logo=typescript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-Styling-38B2AC?logo=tailwindcss" />
+  <img src="https://img.shields.io/badge/Database-Neon_PostgreSQL-00E599?logo=postgresql" />
+  <img src="https://img.shields.io/badge/Deployment-Vercel-black?logo=vercel" />
+</p>
 
 ---
 
-## 2. System parameters
-All mandatory simulation and pricing parameters from Page 1 are centralized in a single config file: [`src/config/cloudwise.ts`](src/config/cloudwise.ts).
+## 1. Project Information
 
-| Parameter | Value | Config Key (`src/config/cloudwise.ts`) |
+| Field | Details |
+|---|---|
+| Project Name | CloudWise – Intelligent Cloud Cost & Architecture Advisor |
+| Student Name | Utkarsh Gupta |
+| University Roll Number | 2500320101264 |
+| College | ABES Engineering College, Ghaziabad |
+| Course | Fundamental Cloud Computing (25VA302) |
+| Academic Year | Second Year, CSE |
+| Problem Chosen | Problem 2 – CloudWise |
+| Hackathon | Cloud Hackathon 2026 |
+| Submission Type | Individual Project |
+
+### Problem Statement
+
+**Problem 2 – CloudWise: Service-Model and Cost Advisor**
+
+Develop an intelligent cloud advisory application that evaluates workload requirements, recommends appropriate cloud service and deployment models, compares infrastructure costs using the provided ABES Cloud Rate Card, and simulates 24-hour auto-scaling behaviour.
+
+### Project Summary
+
+CloudWise helps users make informed cloud adoption decisions by comparing IaaS, PaaS, SaaS, and on-premise solutions through workload analysis, cost estimation, deployment recommendations, and auto-scaling simulation.
+
+---
+
+## 2. Live Project Links
+
+| Resource | Link |
+|---|---|
+| 🌐 Live Application | https://cloudwise-wheat.vercel.app/ |
+| 💚 Health Endpoint | https://cloudwise-wheat.vercel.app/health |
+| 💻 Public GitHub Repository | https://github.com/utkarshStudio/CloudWise |
+| 🎥 Demo Video | Add your YouTube / Google Drive link |
+| 🏗️ Architecture Diagram | Add your architecture diagram link |
+
+---
+
+## 3. Key Features
+
+### ☁️ Cloud Service Model Recommendations
+- Evaluates workload requirements.
+- Recommends IaaS, PaaS, or SaaS.
+- Compares cloud and on-premise deployment options.
+- Provides explanations behind recommendations.
+
+### 💰 Cloud Cost Intelligence
+- Compares monthly infrastructure costs.
+- Calculates IaaS, PaaS, SaaS, and on-premise expenses.
+- Supports reserved and on-demand pricing.
+- Calculates mixed infrastructure plans.
+- Estimates break-even points and potential savings.
+
+### 📈 24-Hour Auto-Scaling Simulator
+- Simulates hourly traffic variations.
+- Calculates required infrastructure instances.
+- Applies a 70% target utilisation.
+- Models one-hour scale-up delay.
+- Identifies SLA breach hours.
+- Compares fixed provisioning against dynamic scaling.
+
+### 📊 Interactive Dashboard
+- Workload input and analysis.
+- Cost comparison visualisations.
+- Recommendation cards.
+- Infrastructure performance indicators.
+- Interactive charts and analytics.
+
+### 💾 Scenario Management
+- Create custom workload scenarios.
+- Save scenarios in PostgreSQL.
+- Retrieve previously saved scenarios.
+- Compare workload scenarios.
+- Share scenario links.
+
+---
+
+## 4. Application Screenshots
+
+Screenshots will be added here to demonstrate the actual deployed application.
+
+### Main Dashboard
+
+<!-- Add dashboard screenshot here -->
+<p align="center">
+  <img src="screenshots/dashboard.png" width="90%" alt="CloudWise Main Dashboard"/>
+</p>
+
+### Cloud Cost Comparison
+
+<!-- Add cost comparison screenshot here -->
+<p align="center">
+  <img src="screenshots/cost-comparison.png" width="90%" alt="Cloud Cost Comparison"/>
+</p>
+
+### Architecture Recommendations
+
+<!-- Add recommendation screenshot here -->
+<p align="center">
+  <img src="screenshots/recommendations.png" width="90%" alt="Cloud Architecture Recommendations"/>
+</p>
+
+### Auto-Scaling Simulator
+
+<!-- Add auto-scaling screenshot here -->
+<p align="center">
+  <img src="screenshots/autoscaling.png" width="90%" alt="24-Hour Auto-Scaling Simulator"/>
+</p>
+
+### Scenario Management
+
+<!-- Add scenario management screenshot here -->
+<p align="center">
+  <img src="screenshots/scenarios.png" width="90%" alt="Scenario Management"/>
+</p>
+
+---
+
+## 5. Technology Stack
+
+| Layer | Technology | Purpose |
 |---|---|---|
-| Target utilisation | `70%` per instance (`0.7`) | `AUTO_SCALING_CONFIG.targetUtilisation` |
-| Minimum instances | `1` at every hour | `AUTO_SCALING_CONFIG.minInstances` |
-| Scale-up delay | `1 hour` (new instances serve traffic from the next hour) | `AUTO_SCALING_CONFIG.scaleUpDelayHours` |
-| Scaling formula | `ceil(requestsPerSecond / (instanceCapacity * 0.70))` (never below `1`) | `src/lib/autoscaling.ts` |
-| IaaS VM Small | `₹4/hr`, `100 req/s` | `ABES_CLOUD_RATE_CARD.iaasTiers.small` |
-| IaaS VM Medium | `₹8/hr`, `200 req/s` | `ABES_CLOUD_RATE_CARD.iaasTiers.medium` |
-| IaaS VM Large | `₹16/hr`, `400 req/s` | `ABES_CLOUD_RATE_CARD.iaasTiers.large` |
-| Reserved IaaS | `40%` discount, billed `720 hours/month` | `ABES_CLOUD_RATE_CARD.reservedDiscountRate` |
-| PaaS App Instance | `₹6/hr`, `150 req/s` | `ABES_CLOUD_RATE_CARD.paas` |
-| SaaS Subscription | `₹150/user/month` | `ABES_CLOUD_RATE_CARD.saas` |
-| On-Premise Server | `₹2,40,000 / 36 + ₹3,000/month` | `ABES_CLOUD_RATE_CARD.onPremise` |
-| Storage | `₹2/GB-month` | `ABES_CLOUD_RATE_CARD.storage` |
-| Data Transfer Out | `₹5/GB` | `ABES_CLOUD_RATE_CARD.dataTransfer` |
+| Frontend | Next.js 16 | Application framework |
+| UI Library | React 19 | Component-based interface |
+| Language | TypeScript | Type-safe development |
+| Styling | Tailwind CSS | Responsive UI |
+| Charts | Recharts | Interactive data visualisation |
+| Validation | Zod | API input validation |
+| Backend | Next.js Route Handlers | Serverless API endpoints |
+| Database | Neon PostgreSQL | Persistent scenario storage |
+| Database Driver | Neon Serverless | Database connectivity |
+| Deployment | Vercel | Application hosting |
+| Version Control | Git & GitHub | Source code management |
 
 ---
 
-## 3. Technical architecture
+## 6. System Architecture
 
-```
-Browser (Next.js App Router + Recharts + Tailwind CSS)
-   │
-   ├──► GET /health                    ──► Readiness & Neon connectivity probe
-   ├──► POST /api/estimate             ──► Zod validation + ABES cost, autoscaling, mixed & break-even engine
-   └──► /api/scenarios & /scenarios/*  ──► Stateless Serverless API Routes
-                                             │
-                                             ▼
-                                  Neon Serverless PostgreSQL
-                                  (`scenarios` table via DATABASE_URL)
+CloudWise follows a modern full-stack, serverless architecture.
+
+```text
+                 ┌──────────────────────────┐
+                 │       USER / BROWSER     │
+                 └────────────┬─────────────┘
+                              │
+                              ▼
+                 ┌──────────────────────────┐
+                 │       VERCEL             │
+                 │                          │
+                 │   Next.js 16 Frontend    │
+                 │   React + TypeScript     │
+                 │   Tailwind CSS           │
+                 │   Recharts               │
+                 └────────────┬─────────────┘
+                              │
+                              ▼
+                 ┌──────────────────────────┐
+                 │     SERVERLESS APIs      │
+                 │                          │
+                 │   /api/estimate          │
+                 │   /api/scenarios         │
+                 │   /health                │
+                 │                          │
+                 │   Zod Validation         │
+                 │   Cost Calculation       │
+                 │   Recommendation Engine  │
+                 │   Auto-Scaling Engine    │
+                 └────────────┬─────────────┘
+                              │
+                              ▼
+                 ┌──────────────────────────┐
+                 │   NEON POSTGRESQL        │
+                 │                          │
+                 │   Scenario Storage       │
+                 │   Persistent Records     │
+                 └──────────────────────────┘
 ```
 
-| Layer | Technology & Where It Runs | Cloud Service Model & Rationale |
+### Architecture by Layer
+
+| Layer | Implementation | Cloud Model |
 |---|---|---|
-| **Frontend (UI)** | Next.js 16 App Router (React 19, TypeScript, Tailwind CSS, Recharts) on Vercel | **PaaS** — Vercel builds, caches, and serves UI assets automatically without OS/VM patching. |
-| **Backend (API)** | Next.js Serverless Route Handlers (`/api/estimate`, `/api/scenarios`, `/health`) on Vercel | **PaaS (Serverless Functions)** — Scales elastically per HTTP request for stateless cost and auto-scaling computation. |
-| **Database** | Neon Serverless PostgreSQL (`@neondatabase/serverless`) in managed cloud | **PaaS (Managed DBaaS)** — Serverless Postgres with automatic schema creation (`db/schema.sql`) and scale-to-zero compute; zero server administration. |
-| **Object Storage** | Not needed | **Stateless Architecture** — No persistent local or cloud object storage required. |
+| Frontend | Next.js deployed on Vercel | PaaS |
+| Backend | Next.js Serverless Functions on Vercel | PaaS / FaaS |
+| Database | Neon Serverless PostgreSQL | Managed DBaaS |
+| Object Storage | Not required | Stateless architecture |
+| Deployment | Vercel Hobby | Free hosting tier |
+| Source Control | Public GitHub repository | Git hosting |
+
+### Architecture Diagram
+
+<!-- Add your final architecture diagram here -->
+<p align="center">
+  <img src="architecture/cloudwise-architecture.png" width="95%" alt="CloudWise System Architecture"/>
+</p>
 
 ---
 
-## 4. Proof of zero cost
-- **Frontend & Serverless API Hosting:** Vercel Hobby (Free tier — ₹0).
-- **Database:** Neon Free Tier (`1 GB` storage, `100` compute-hours, scale-to-zero — ₹0).
-- **Source Control:** GitHub Free public repository (₹0).
-- **Interactive Charts:** Client-side `Recharts` (₹0, no external paid APIs).
-- **Confirmation:** No credit card or debit card was entered, and no paid or pay-as-you-go plan was started on any platform.
+## 7. ABES Cloud Rate Card
+
+All pricing and simulation parameters are centralized in:
+
+`src/config/cloudwise.ts`
+
+### IaaS Pricing
+
+| Instance | Price | Capacity |
+|---|---:|---:|
+| Small VM | ₹4/hour | 100 req/s |
+| Medium VM | ₹8/hour | 200 req/s |
+| Large VM | ₹16/hour | 400 req/s |
+
+### Other Cloud Services
+
+| Service | Pricing |
+|---|---:|
+| Reserved IaaS | 40% discount |
+| Reserved Billing | 720 hours/month |
+| PaaS Instance | ₹6/hour |
+| PaaS Capacity | 150 req/s |
+| SaaS Subscription | ₹150/user/month |
+| Storage | ₹2/GB-month |
+| Data Transfer Out | ₹5/GB |
+| On-Premise Server | ₹2,40,000 / 36 months |
+| On-Premise Maintenance | ₹3,000/month |
 
 ---
 
-## 5. Scaling to 800 users
-- **Traffic Impact:** If all 800 students open CloudWise simultaneously, UI bundle delivery (`PaaS` CDN/edge) and `POST /api/estimate` (stateless pure TypeScript math + Zod validation) scale horizontally across Vercel serverless invocations without shared memory contention.
-- **What Fails First:** **Neon PostgreSQL cold-start / connection bursts** on `GET /api/scenarios` or concurrent `POST /api/scenarios` writes—specifically Neon's 5-minute scale-to-zero wake latency (~0.5–1.5s on the very first idle query) or Free-tier concurrent database connection limits if hundreds of writes arrive at the exact same millisecond.
-- **How Elasticity Handles It:**
-  1. `@neondatabase/serverless` executes parameterized queries over HTTP/WebSocket statelessly rather than holding idle TCP pool sockets.
-  2. Vercel Serverless Functions spin up concurrent isolated instances dynamically for incoming requests with zero manual VM provisioning.
-  3. Read-heavy estimation (`POST /api/estimate`) and Demo Scenarios require zero database round-trips, absorbing sudden 800-user bursts cleanly.
+## 8. Auto-Scaling Simulation Parameters
+
+| Parameter | Value |
+|---|---|
+| Target Utilisation | 70% |
+| Minimum Instances | 1 |
+| Simulation Duration | 24 hours |
+| Scale-Up Delay | 1 hour |
+| Scaling Formula | ceil(requestsPerSecond / (instanceCapacity × 0.70)) |
+
+The simulator evaluates hourly traffic, determines required instances, models scaling delays, and identifies potential SLA breaches.
+
+The purpose is to demonstrate how dynamic resource allocation can reduce unnecessary infrastructure provisioning while maintaining workload capacity.
 
 ---
 
-## 6. Setup and API
+## 9. Application API
 
-### Local Setup
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Copy `.env.example` to `.env.local` and configure the environment variable:
-   ```bash
-   cp .env.example .env.local
-   ```
-   Variables defined in `.env.example`:
-   - `DATABASE_URL` — Neon PostgreSQL connection string (used exclusively on the server in `src/lib/db.ts`).
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-   Schema initialization (`db/schema.sql`) executes automatically via `ensureScenariosTable()` on first database query.
+| Endpoint | Method | Description |
+|---|---|---|
+| `/health` | GET | Application readiness and database connectivity |
+| `/api/estimate` | POST | Workload analysis and cost estimation |
+| `/api/scenarios` | GET | Retrieve saved scenarios |
+| `/api/scenarios` | POST | Create and save scenarios |
+| `/api/scenarios/[id]` | GET | Retrieve a scenario |
+| `/api/scenarios/[id]` | DELETE | Delete a scenario |
 
-### REST API Endpoints
-- `GET /health` — Verifies service readiness (`status`, `service`, `problem`, `timestamp`, `database`).
-- `POST /api/estimate` — Accepts JSON `{ users, trafficCurve[24], storageGb, dataTransferGb, osControlRequired, dataMustRemainOnCampus, iaasTier? }`; validates via Zod and returns `recommendation`, `costs`, `autoScaling`, `mixedPlan`, `breakEven`, and `workloadSummary`.
-- `GET /api/scenarios` — Lists saved user workload scenarios persisted in Neon PostgreSQL.
-- `POST /api/scenarios` — Saves a named scenario (`{ name, description?, workload }`) in Neon and returns `{ scenario, shareUrl }`.
-- `GET /api/scenarios/[id]` — Retrieves a single saved scenario by UUID.
-- `DELETE /api/scenarios/[id]` — Deletes a saved scenario by UUID.
+### Health Check
+
+Live endpoint:
+
+https://cloudwise-wheat.vercel.app/health
+
+The hackathon submission requires the health response to include:
+
+- `roll_no`
+- `problem`
+- `commit`
+
+Verify the actual deployed response against these requirements.
 
 ---
 
-## 7. Important links
-- **Live Demo:** [Add Deployed Vercel URL]
-- **Health Endpoint:** `[Add Deployed Vercel URL]/health`
-- **GitHub Repository:** [Add Public GitHub Repository URL]
-- **Demo Video (2–3 min):** [Add Unlisted YouTube / Google Drive Link]
+## 10. Deployment Architecture
+
+CloudWise is deployed using free-tier cloud services.
+
+| Service | Platform | Purpose |
+|---|---|---|
+| Frontend Hosting | Vercel Hobby | Application deployment |
+| Backend Hosting | Vercel Serverless | API execution |
+| Database | Neon Free Tier | PostgreSQL storage |
+| Source Code | GitHub Free | Public repository |
+
+### Environment Variables
+
+Create a `.env.local` file for local development.
+
+```env
+DATABASE_URL=your_neon_database_connection_string
+```
+
+**Security:** Never commit `.env.local` or expose database credentials in public files.
 
 ---
 
-## 8. Declaration
-This submission represents individual project work built for Cloud Hackathon 2026 (Problem 2 — CloudWise). AI coding assistance tools were used during engineering and UI refinement, and all calculations, schemas, database queries, and components are understood and explainable in full.
+## 11. Local Development Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+- Neon PostgreSQL database
+
+### Clone Repository
+
+```bash
+git clone https://github.com/utkarshStudio/CloudWise.git
+
+cd CloudWise
+```
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Configure Environment
+
+Create `.env.local` and add your Neon database connection string.
+
+```env
+DATABASE_URL=your_neon_database_connection_string
+```
+
+### Start Development Server
+
+```bash
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+---
+
+## 12. Scaling to 800 Concurrent Users
+
+CloudWise uses a serverless architecture to handle variable request traffic.
+
+**Frontend:** Vercel's CDN and edge delivery distribute static assets.
+
+**Backend:** Serverless API functions can execute concurrently without requiring manually managed virtual machines.
+
+**Database:** Neon PostgreSQL stores persistent user-created scenarios.
+
+**Potential Bottleneck:** Database connection capacity and concurrent write traffic may become limiting factors during sudden bursts.
+
+**Optimisation Approach:**
+1. Keep estimation calculations independent of database operations.
+2. Use parameterized database queries.
+3. Avoid unnecessary database round-trips.
+4. Use serverless-compatible database connectivity.
+5. Monitor database usage and application performance.
+
+This describes the intended scaling architecture; actual capacity depends on the selected free-tier limits and workload.
+
+---
+
+## 13. AI Tools and Development Assistance
+
+AI-assisted tools were used during development for:
+
+- Project planning and architecture guidance.
+- UI component development and refinement.
+- Debugging and error resolution.
+- Code review and optimisation suggestions.
+- Documentation assistance.
+
+The implementation, calculations, database structure, API behaviour, and architecture are intended to remain explainable by the individual developer.
+
+---
+
+## 14. Hackathon Submission Checklist
+
+| Deliverable | Status |
+|---|---|
+| Live Frontend Deployment | Deployed |
+| Public GitHub Repository | Available |
+| Health Endpoint | Verify required JSON fields |
+| Architecture Diagram | Add final diagram |
+| Demo Video (2–3 minutes) | Add link |
+| Evaluator Test Login | Confirm whether required |
+| AI Declaration | Documented |
+| Individual Work Declaration | Confirm before submission |
+
+---
+
+## 15. Developer
+
+**Utkarsh Gupta**
+
+B.Tech – Computer Science & Engineering  
+ABES Engineering College, Ghaziabad
+
+University Roll Number: `2500320101264`
+
+GitHub: [@utkarshStudio](https://github.com/utkarshStudio)
+
+---
+
+<p align="center">
+  <b>CloudWise — Making Cloud Decisions Smarter.</b>
+  <br/>
+  Built for Cloud Hackathon 2026 | Problem 2
+</p>
