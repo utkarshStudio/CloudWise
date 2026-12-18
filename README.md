@@ -1,14 +1,24 @@
-# ☁️ CloudWise
+# CloudWise
 ### Intelligent Cloud Cost & Architecture Advisor
 
 <p align="center">
-  <b>Making smarter cloud decisions through cost intelligence, architecture recommendations, and auto-scaling simulation.</b>
+  A smarter approach to cloud decisions through cost intelligence, architecture recommendations, and auto-scaling simulation.
 </p>
 
 <p align="center">
-  <a href="https://cloudwise-wheat.vercel.app/">🌐 Live Demo</a> •
-  <a href="https://github.com/utkarshStudio/CloudWise">💻 GitHub Repository</a> •
-  <a href="https://cloudwise-wheat.vercel.app/health">💚 API Health</a>
+  <a href="https://cloudwise-wheat.vercel.app/">
+    <img src="https://img.shields.io/badge/Live_Demo-Visit_CloudWise-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo">
+  </a>
+  <a href="https://github.com/utkarshStudio/CloudWise">
+    <img src="https://img.shields.io/badge/GitHub-Source_Code-18181B?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repository">
+  </a>
+  <a href="https://cloudwise-wheat.vercel.app/health">
+    <img src="https://img.shields.io/badge/API-Health_Check-16A34A?style=for-the-badge&logo=statuspage&logoColor=white" alt="API Health">
+  </a>
+</p>
+
+<p align="center">
+  <sub>Cloud Hackathon 2026 · Problem 2 · Fundamental Cloud Computing (25VA302)</sub>
 </p>
 
 <p align="center">
