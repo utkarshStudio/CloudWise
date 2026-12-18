@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS scenarios (
+  id UUID PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  description VARCHAR(300),
+  is_demo BOOLEAN NOT NULL DEFAULT FALSE,
+  workload JSONB NOT NULL,
+  estimation JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE scenarios
+  ADD COLUMN IF NOT EXISTS is_demo BOOLEAN NOT NULL DEFAULT FALSE;
+
+CREATE INDEX IF NOT EXISTS idx_scenarios_created_at ON scenarios (created_at DESC);
