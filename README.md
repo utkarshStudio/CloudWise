@@ -238,24 +238,12 @@ flowchart TB
 4. **Database Operations:** User-created scenarios are stored and retrieved from Neon PostgreSQL.
 5. **Results:** Recommendations, cost comparisons and simulation results are displayed through interactive dashboard components.
 
-
-**Note:** GitHub supports Mermaid natively, so the diagram will render visually instead of appearing as code.
-### Architecture by Layer
-
-| Layer | Implementation | Cloud Model |
-|---|---|---|
-| Frontend | Next.js deployed on Vercel | PaaS |
-| Backend | Next.js Serverless Functions on Vercel | PaaS / FaaS |
-| Database | Neon Serverless PostgreSQL | Managed DBaaS |
-| Object Storage | Not required | Stateless architecture |
-| Deployment | Vercel Hobby | Free hosting tier |
-| Source Control | Public GitHub repository | Git hosting |
-
 ### Architecture Diagram
 
 <!-- Add your final architecture diagram here -->
 <p align="center">
-  <img src="architecture/cloudwise-architecture.png" width="95%" alt="CloudWise System Architecture"/>
+ <img width="1542" height="770" alt="image" src="https://github.com/user-attachments/assets/b4acab87-4cfc-487b-8192-d921c992d758" />
+
 </p>
 
 ---
