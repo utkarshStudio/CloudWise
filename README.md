@@ -54,8 +54,6 @@ CloudWise helps users make informed cloud adoption decisions by comparing IaaS, 
 | 🌐 Live Application | https://cloudwise-wheat.vercel.app/ |
 | 💚 Health Endpoint | https://cloudwise-wheat.vercel.app/health |
 | 💻 Public GitHub Repository | https://github.com/utkarshStudio/CloudWise |
-| 🎥 Demo Video | Add your YouTube / Google Drive link |
-| 🏗️ Architecture Diagram | Add your architecture diagram link |
 
 ---
 
@@ -106,35 +104,40 @@ Screenshots will be added here to demonstrate the actual deployed application.
 
 <!-- Add dashboard screenshot here -->
 <p align="center">
-  <img src="screenshots/dashboard.png" width="90%" alt="CloudWise Main Dashboard"/>
+<img width="1917" height="870" alt="image" src="https://github.com/user-attachments/assets/47b6f206-b5fa-4256-b7e2-6df8d5f6166f" />
+
 </p>
 
 ### Cloud Cost Comparison
 
 <!-- Add cost comparison screenshot here -->
 <p align="center">
-  <img src="screenshots/cost-comparison.png" width="90%" alt="Cloud Cost Comparison"/>
-</p>
+ <img width="1917" height="870" alt="image" src="https://github.com/user-attachments/assets/a5eddaf9-995e-4656-9884-63f1db7ae476" />
 
-### Architecture Recommendations
 
+### How CloudWise Works
 <!-- Add recommendation screenshot here -->
 <p align="center">
-  <img src="screenshots/recommendations.png" width="90%" alt="Cloud Architecture Recommendations"/>
+<img width="1917" height="871" alt="image" src="https://github.com/user-attachments/assets/ff34cd31-3018-4c6b-be66-4da90398cf17" />
+
+
 </p>
 
 ### Auto-Scaling Simulator
 
 <!-- Add auto-scaling screenshot here -->
 <p align="center">
-  <img src="screenshots/autoscaling.png" width="90%" alt="24-Hour Auto-Scaling Simulator"/>
+<img width="1762" height="871" alt="image" src="https://github.com/user-attachments/assets/2ee7f3ed-519a-473d-b3a8-352cca4cf469" />
+
+
 </p>
 
 ### Scenario Management
 
 <!-- Add scenario management screenshot here -->
 <p align="center">
-  <img src="screenshots/scenarios.png" width="90%" alt="Scenario Management"/>
+  <img width="1912" height="872" alt="image" src="https://github.com/user-attachments/assets/6e09b3be-0b10-4c2e-b2bc-347b9284e1c5" />
+
 </p>
 
 ---
